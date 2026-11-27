@@ -1,0 +1,18 @@
+# Keep secrets and machine-specific settings here.
+
+# export ANTHROPIC_API_KEY=""
+# export ANTHROPIC_API_KEY_B=""
+# export OPENAI_API_KEY=""
+
+# Palantir Foundry — set only these two. zshrc derives the FOUNDRY_API_TOKEN /
+# FOUNDRY_TOKEN / FOUNDRY_HOSTNAME aliases from them (same value, other names).
+# export PALANTIR_HOSTNAME=""            # e.g. ontologize.palantirfoundry.com
+# export PALANTIR_API_KEY=""             # user PAT
+
+# export CSTART_LEFT_DIR="$HOME"
+# export CSTART_TOP_RIGHT_DIR="$HOME"
+# export CSTART_BOTTOM_RIGHT_DIR="$HOME"
+
+# export CSTART_LEFT_SESSION=""
+# export CSTART_TOP_RIGHT_SESSION=""
+# export CSTART_BOTTOM_RIGHT_SESSION=""

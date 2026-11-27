@@ -1,0 +1,31 @@
+[user]
+	name = rsharmaontologize
+	email = rsharma@ontologize.com
+
+[core]
+	editor = vim
+	autocrlf = input
+	excludesfile = ~/.gitignore
+
+[init]
+	defaultBranch = main
+
+[push]
+	autoSetupRemote = true
+
+[pull]
+	rebase = false
+
+[credential]
+	helper = osxkeychain
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+
+[alias]
+	st = status
+	co = checkout
+	lg = log --oneline --graph --decorate -20

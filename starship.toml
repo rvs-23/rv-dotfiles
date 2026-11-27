@@ -1,0 +1,38 @@
+format = "$hostname$directory$git_branch$git_status$line_break$python$character"
+add_newline = false
+
+[hostname]
+ssh_only = true                       # only shows on a remote (SSH/mosh) session
+format = "[$hostname](bold red) "
+trim_at = "."                          # "Rishavs-Mac-mini" not the full .local
+
+[character]
+success_symbol = "[❯](bright-white)"
+error_symbol = "[❯](bright-red)"
+
+[directory]
+style = "bold #d0d0d0"
+truncation_length = 3
+truncate_to_repo = true
+
+[git_branch]
+format = " [$branch]($style)"
+style = "#8a8a8a"
+
+[git_status]
+format = "[ $all_status$ahead_behind]($style)"
+style = "#b8b8b8"
+conflicted = "="
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕"
+untracked = "?"
+modified = "!"
+staged = "+"
+renamed = "»"
+deleted = "✘"
+
+[python]
+format = '[${symbol}${pyenv_prefix}(\($virtualenv\) )]($style)'
+style = "#8a8a8a"
+symbol = ""
