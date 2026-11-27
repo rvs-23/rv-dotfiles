@@ -1,6 +1,6 @@
 [user]
-	name = rsharmaontologize
-	email = rsharma@ontologize.com
+	name = rvs-23
+	email = 23rishavsharma@gmail.com
 
 [core]
 	editor = vim
@@ -29,3 +29,7 @@
 	st = status
 	co = checkout
 	lg = log --oneline --graph --decorate -20
+
+# Written by install.sh --work on a work machine. Absent on personal machines.
+[include]
+	path = ~/.gitconfig.local

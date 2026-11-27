@@ -49,7 +49,7 @@ For Foundry, set only `PALANTIR_HOSTNAME` and `PALANTIR_API_KEY`. `zshrc` derive
 4. Open a new terminal, then run `gh auth login`, `claude`, and `codex`.
 5. Add local keys, paths, and SSH hosts to `~/.zshrc.local` and `~/.ssh/config.local`.
 
-Run `./install.sh --yes` to accept default actions without prompts.
+Run `./install.sh --yes` to accept default actions without prompts. Git commits as the personal identity (`rvs-23`); on a work machine run `./install.sh --work`, which writes the work identity to `~/.gitconfig.local`.
 
 ## Continue Claude from another Mac
 

@@ -3,13 +3,15 @@ set -euo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
 ASSUME_YES=false
+PROFILE=personal
 
-if [[ "${1:-}" == "--yes" ]]; then
-  ASSUME_YES=true
-elif [[ $# -gt 0 ]]; then
-  echo "Usage: ./install.sh [--yes]" >&2
-  exit 1
-fi
+for arg in "$@"; do
+  case "$arg" in
+    --yes) ASSUME_YES=true ;;
+    --work) PROFILE=work ;;
+    *) echo "Usage: ./install.sh [--yes] [--work]" >&2; exit 1 ;;
+  esac
+done
 
 mkdir -p "$DOTFILES_DIR/logs"
 LOG_FILE="$DOTFILES_DIR/logs/install-$(date +%Y%m%d-%H%M%S).log"
@@ -229,6 +231,17 @@ if [[ ! -e "$HOME/.zshrc.local" ]]; then
   ok "Created ~/.zshrc.local"
 else
   ok "~/.zshrc.local"
+fi
+
+# gitconfig commits as the personal identity. --work overrides it on this
+# machine only, through ~/.gitconfig.local, which gitconfig includes.
+if [[ "$PROFILE" == work ]]; then
+  printf '[user]\n\tname = rsharmaontologize\n\temail = rsharma@ontologize.com\n' > "$HOME/.gitconfig.local"
+  ok "Git identity: work (~/.gitconfig.local)"
+elif [[ -e "$HOME/.gitconfig.local" ]]; then
+  warn "~/.gitconfig.local exists and overrides the personal git identity. Move it to Trash if this is a personal machine."
+else
+  ok "Git identity: personal"
 fi
 
 if [[ -n "${TMUX:-}" ]] || tmux list-sessions >/dev/null 2>&1; then
