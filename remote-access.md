@@ -128,7 +128,7 @@ Run top to bottom when `ssh mini` fails.
 
 ## Source of truth
 
-`~/rv-dotfiles` is a clone of [rvs-23/rv-dotfiles](https://github.com/rvs-23/rv-dotfiles) and what the shell symlinks point to. Commit and push edits there; `git pull` on the other Mac.
+`~/Documents/projects/rv-dotfiles` is a clone of [rvs-23/rv-dotfiles](https://github.com/rvs-23/rv-dotfiles) and what the shell symlinks point to. Commit and push edits there; `git pull` on the other Mac.
 
 ## Notes
 

@@ -41,11 +41,11 @@ For Foundry, set only `PALANTIR_HOSTNAME` and `PALANTIR_API_KEY`. `zshrc` derive
 
 ## New computer
 
-> **GitHub is the canonical copy.** Edit files in `~/rv-dotfiles`, commit and push. On other Macs, `git pull` in `~/rv-dotfiles` picks up the changes; the symlinks already point there.
+> **GitHub is the canonical copy.** Edit files in `~/Documents/projects/rv-dotfiles`, commit and push. On other Macs, `git pull` in `~/Documents/projects/rv-dotfiles` picks up the changes; the symlinks already point there.
 
 1. Install Xcode Command Line Tools and Homebrew.
-2. Clone the repo: `git clone https://github.com/rvs-23/rv-dotfiles ~/rv-dotfiles`.
-3. Run `~/rv-dotfiles/install.sh`.
+2. Clone the repo: `git clone https://github.com/rvs-23/rv-dotfiles ~/Documents/projects/rv-dotfiles`.
+3. Run `~/Documents/projects/rv-dotfiles/install.sh`.
 4. Open a new terminal, then run `gh auth login`, `claude`, and `codex`.
 5. Add local keys, paths, and SSH hosts to `~/.zshrc.local` and `~/.ssh/config.local`.
 
