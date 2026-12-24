@@ -2,30 +2,31 @@
 # Relaunch the last Claude conversation in every tmux pane that had one.
 # Runs automatically after tmux-resurrect restores (post-restore-all hook);
 # safe to run by hand any time: panes already running something are skipped.
+# For a running Mac (daily update), use claude-refresh instead.
 #   tmux-claude-restore        relaunch
 #   tmux-claude-restore -n     dry run: show what it would do
+# Each run appends to ~/.local/state/claude-tmux-restore.log.
 
 map_dir="$HOME/.local/state/claude-tmux"
-dry=0; [ "$1" = "-n" ] && dry=1
+dry=0; [ "${1:-}" = "-n" ] && dry=1
+source "$(dirname "$(readlink -f "$0")")/claude-tmux-lib.sh"
 [ -d "$map_dir" ] || { echo "no pane map yet ($map_dir)"; exit 0; }
 
 for f in "$map_dir"/*; do
   [ -f "$f" ] || continue
   key="$(basename "$f")"
-  IFS=$'\t' read -r sid cwd <"$f"
-  # Right after a reboot the pane's zsh may still be starting up (brew --prefix
-  # etc. shows as the current command), so wait up to ~15s for a bare shell.
-  ready=0
-  for _ in $(seq 30); do
-    cmd="$(tmux display -p -t "$key" '#{pane_current_command}' 2>/dev/null)" || break
-    case "$cmd" in zsh|bash|fish|sh|-zsh) ready=1; break ;; esac
-    [ $dry = 1 ] && break
-    sleep 0.5
-  done
-  [ -z "$cmd" ] && { echo "skip $key: pane gone"; continue; }
-  [ $ready = 1 ] || { echo "skip $key: busy ($cmd)"; continue; }
+  IFS=$'\t' read -r sid cwd auth <"$f"
+  wait_pane "$key"
+  [ $rc = 2 ] && { say "skip $key: no such pane"; continue; }
+  [ $rc = 3 ] && { say "skip $key: Claude already running"; continue; }
+  [ $rc = 1 ] && { say "skip $key: busy or no prompt ($(tmux display -p -t "$key" '#{pane_current_command}'))"; continue; }
   line="claude --dangerously-skip-permissions --resume $sid"
+  # Started on the claude.ai login: resume without the API key, or Claude
+  # stops at "This session belongs to another account".
+  [ "$auth" = account ] && line="env -u ANTHROPIC_API_KEY $line"
   [ -n "$cwd" ] && line="cd $(printf %q "$cwd") && $line"
-  echo "$key -> $sid"
-  [ $dry = 1 ] || tmux send-keys -t "$key" "$line" Enter
+  say "$key -> $sid"
+  [ $dry = 1 ] && continue
+  launch_in_pane "$key" "$line" &
 done
+wait

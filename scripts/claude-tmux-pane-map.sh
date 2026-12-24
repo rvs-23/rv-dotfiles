@@ -2,7 +2,9 @@
 # Records which Claude session each tmux pane is on, so tmux-claude-restore can
 # relaunch the right conversation after a reboot.
 # Wired as a SessionStart + SessionEnd hook in ~/.claude/settings.json (install.sh adds it).
-# Map: ~/.local/state/claude-tmux/<session>:<window>.<pane>  -> "<session_id>\t<cwd>"
+# Map: ~/.local/state/claude-tmux/<session>:<window>.<pane>  -> "<session_id>\t<cwd>\t<auth>"
+# auth = "account" when Claude runs on the claude.ai login (no ANTHROPIC_API_KEY),
+# else "apikey". A conversation must be resumed with the same login it started on.
 
 map_dir="$HOME/.local/state/claude-tmux"
 payload="$(cat)"
@@ -26,7 +28,8 @@ done
 mkdir -p "$map_dir"
 case "$event" in
   SessionStart)
-    [ -n "$session_id" ] && printf '%s\t%s\n' "$session_id" "$cwd" >"$map_dir/$key" ;;
+    auth=apikey; [ -z "${ANTHROPIC_API_KEY:-}" ] && auth=account
+    [ -n "$session_id" ] && printf '%s\t%s\t%s\n' "$session_id" "$cwd" "$auth" >"$map_dir/$key" ;;
   SessionEnd)
     # Forget the pane only when you deliberately quit (/exit, Ctrl-D).
     # Shutdowns and /clear must keep the mapping.

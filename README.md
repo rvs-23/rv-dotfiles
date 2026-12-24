@@ -10,7 +10,7 @@
 | starship, fzf, fzf-tab, zoxide | Prompt, history search, completion, and directory navigation. |
 | jq, ffmpeg | JSON work and media processing. |
 | uv, ruff | Python projects and formatting. |
-| node@24, bun | JavaScript and Bun projects. |
+| node (26), bun | JavaScript and Bun projects. pnpm is installed with `npm i -g pnpm` (Node 25+ has no Corepack). |
 | Claude Code, Codex | Coding agents. |
 
 ## Manual installs
@@ -71,9 +71,9 @@ Full setup, aliases, and a connection checklist are in [remote-access.md](remote
 
 ## tmux and Claude after a restart
 
-Open a terminal and run `tmux` (or `t <name>`). Continuum restores every session, then `tmux-claude-restore` reopens each pane's last Claude conversation.
+At login, the `com.rv.tmux-restore` LaunchAgent (`launchd/`, installed by `install.sh`) starts tmux in the background. Continuum restores every session, then `tmux-claude-restore` waits for each pane's prompt, reopens its last Claude conversation, and answers the home-folder trust prompt. Open Ghostty and run `t <name>`.
 
-- Each pane stops at Claude's "trust this folder" prompt for the home directory. Press ↓ then Enter.
 - Don't type `exit` in a restored pane: in a one-pane session that deletes the session.
 - After renaming a tmux session, start or `/resume` Claude in it once so the new name is recorded.
-- If a pane comes back as a plain shell, run `tmux-claude-restore` (`-n` shows what it would do).
+- Each morning (Mac on), run `claude-refresh`: it updates Claude, then restarts every idle tmux Claude conversation on the new version with the same conversation, folder, login (API key, key B or subscription) and launch flags. Skips ones already on the newest version (`-f` restarts them anyway, e.g. after settings/MCP/plugin/CLAUDE.md changes) and busy ones. `-n` = dry run; `claude-refresh vault lessons` = only those sessions.
+- If a pane comes back as a plain shell, run `tmux-claude-restore` (`-n` shows what it would do). Each run logs to `~/.local/state/claude-tmux-restore.log`.
