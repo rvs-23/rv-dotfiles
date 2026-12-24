@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- At login, start the tmux server in the background. tmux-continuum then
+     restores the last save and tmux-claude-restore relaunches each pane's
+     Claude conversation, so everything is running before Ghostty opens.
+     Does nothing if tmux is already running. Installed by install.sh. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.rv.tmux-restore</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>tmux has-session 2&gt;/dev/null || tmux new-session -d -s 0</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>HOME_PLACEHOLDER/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>LANG</key>
+    <string>en_US.UTF-8</string>
+    <key>SHELL</key>
+    <string>/bin/zsh</string>
+  </dict>
+  <key>WorkingDirectory</key>
+  <string>HOME_PLACEHOLDER</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <!-- keep the tmux server (and the restore it spawns) alive after sh exits -->
+  <key>AbandonProcessGroup</key>
+  <true/>
+  <key>StandardErrorPath</key>
+  <string>HOME_PLACEHOLDER/.local/state/tmux-restore-launchd.log</string>
+</dict>
+</plist>

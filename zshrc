@@ -18,7 +18,7 @@ export LANG=en_US.UTF-8
 export TMUX_TMPDIR="$HOME/.tmux"
 
 if command -v brew >/dev/null 2>&1; then
-  node_bin="$(brew --prefix node@24 2>/dev/null)/bin"
+  node_bin="$(brew --prefix node 2>/dev/null)/bin"
   bun_bin="$(brew --prefix bun 2>/dev/null)/bin"
   [[ -x "$node_bin/node" ]] && export PATH="$node_bin:$PATH"
   [[ -x "$bun_bin/bun" ]] && export PATH="$bun_bin:$PATH"
@@ -66,6 +66,8 @@ alias awake='caffeinate -dimsu'
 [[ -x "/Applications/Tailscale.app/Contents/MacOS/Tailscale" ]] && \
   alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 alias cc='claude --dangerously-skip-permissions'
+# cca = Claude on the claude.ai account login instead of the API key (needed for computer use).
+alias cca='env -u ANTHROPIC_API_KEY claude --dangerously-skip-permissions'
 
 ccb() {
   if [[ -z "${ANTHROPIC_API_KEY_B:-}" ]]; then
@@ -100,11 +102,11 @@ tomini() {
 lfde() {
   local session=palantir-random
   local spec
-  spec=$(ls -t "$HOME"/Projects/ontz-tools/palantir-api-catalog/*.openapi.json 2>/dev/null | head -1)
+  spec=$(ls -t "$HOME"/Projects/tools/platform/palantir-api-catalog/*.openapi.json 2>/dev/null | head -1)
 
   if ! tmux has-session -t "$session" 2>/dev/null; then
     if [[ -z "$spec" ]]; then
-      print -u2 'No OpenAPI spec found in ~/Projects/ontz-tools/palantir-api-catalog'
+      print -u2 'No OpenAPI spec found in ~/Projects/tools/platform/palantir-api-catalog'
       return 1
     fi
     tmux new-session -d -s "$session" -c "${spec:h}" -e "LFDE_SPEC=$spec"

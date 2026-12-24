@@ -78,7 +78,7 @@ if ! brew bundle --file="$DOTFILES_DIR/Brewfile" --no-upgrade; then
   warn "Some Homebrew packages failed (see above) — continuing with the rest of setup"
 fi
 
-NODE_BIN="$(brew --prefix node@24)/bin"
+NODE_BIN="$(brew --prefix node)/bin"
 BUN_BIN="$(brew --prefix bun)/bin"
 [[ -x "$NODE_BIN/node" ]] && export PATH="$NODE_BIN:$PATH"
 [[ -x "$BUN_BIN/bun" ]] && export PATH="$BUN_BIN:$PATH"
@@ -203,7 +203,22 @@ chmod +x "$DOTFILES_DIR/scripts/claude-sessions.sh"
 # tmux-claude-restore relaunches them after tmux-resurrect (see tmux.conf).
 link_file "$DOTFILES_DIR/scripts/tmux-claude-restore.sh" "$HOME/.local/bin/tmux-claude-restore"
 link_file "$DOTFILES_DIR/scripts/claude-tmux-pane-map.sh" "$HOME/.claude/hooks/tmux-pane-map.sh"
-chmod +x "$DOTFILES_DIR/scripts/tmux-claude-restore.sh" "$DOTFILES_DIR/scripts/claude-tmux-pane-map.sh"
+# claude-refresh: daily restart of running tmux Claude sessions onto the newest version.
+link_file "$DOTFILES_DIR/scripts/claude-refresh.sh" "$HOME/.local/bin/claude-refresh"
+chmod +x "$DOTFILES_DIR/scripts/tmux-claude-restore.sh" "$DOTFILES_DIR/scripts/claude-tmux-pane-map.sh" "$DOTFILES_DIR/scripts/claude-refresh.sh"
+
+# At login, start tmux in the background so the restore (and the Claude
+# relaunch) is done before Ghostty opens. Copied, not linked: launchd wants a real file.
+agent="$HOME/Library/LaunchAgents/com.rv.tmux-restore.plist"
+mkdir -p "$HOME/Library/LaunchAgents" "$HOME/.local/state"
+sed "s|HOME_PLACEHOLDER|$HOME|g" "$DOTFILES_DIR/launchd/com.rv.tmux-restore.plist" >"$agent.new"
+if ! cmp -s "$agent.new" "$agent"; then
+  mv "$agent.new" "$agent"
+  launchctl bootout "gui/$(id -u)/com.rv.tmux-restore" 2>/dev/null || true
+  launchctl bootstrap "gui/$(id -u)" "$agent" && ok "Login agent com.rv.tmux-restore"
+else
+  rm "$agent.new"; ok "Login agent com.rv.tmux-restore (unchanged)"
+fi
 
 # Register the hook in Claude's settings.json without touching anything else there.
 /usr/bin/python3 - "$HOME/.claude/settings.json" <<'PY'

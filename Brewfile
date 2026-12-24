@@ -11,7 +11,7 @@ brew "jq"
 brew "ffmpeg"
 brew "uv"
 brew "ruff"
-brew "node@24"
+brew "node"
 brew "bun"
 
 cask "codex"
