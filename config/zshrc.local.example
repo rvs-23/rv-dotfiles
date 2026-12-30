@@ -1,0 +1,13 @@
+# Keep secrets and machine-specific settings here.
+
+# export ANTHROPIC_API_KEY=""
+# export ANTHROPIC_API_KEY_B=""
+# export OPENAI_API_KEY=""
+
+# export CSTART_LEFT_DIR="$HOME"
+# export CSTART_TOP_RIGHT_DIR="$HOME"
+# export CSTART_BOTTOM_RIGHT_DIR="$HOME"
+
+# export CSTART_LEFT_SESSION=""
+# export CSTART_TOP_RIGHT_SESSION=""
+# export CSTART_BOTTOM_RIGHT_SESSION=""

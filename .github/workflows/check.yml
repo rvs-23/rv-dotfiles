@@ -1,0 +1,28 @@
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update -q && sudo apt-get install -yq zsh
+      - name: Shell scripts
+        run: shellcheck -x -S warning -e SC2154 install.sh raycast/*.sh $(grep -lE '^#(!/usr/bin/env bash| shellcheck shell=bash)' scripts/*.sh)
+      - name: Zsh files
+        run: |
+          zsh -n config/zshrc
+          zsh -n scripts/claude-sessions.sh
+      - name: Config files parse
+        run: |
+          python3 -c 'import plistlib, tomllib; plistlib.load(open("config/com.rv.tmux-restore.plist", "rb")); tomllib.load(open("config/starship.toml", "rb"))'
+          git config --file config/gitconfig --list >/dev/null
+      - name: Every file install.sh links exists
+        run: |
+          grep -oE '\$DOTFILES_DIR/[A-Za-z0-9._/-]+' install.sh | sort -u | sed 's|\$DOTFILES_DIR/||' | while read -r f; do
+            test -e "$f" || { echo "missing: $f"; exit 1; }
+          done

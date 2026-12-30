@@ -1,0 +1,35 @@
+[user]
+	name = rvs-23
+	email = 76022681+rvs-23@users.noreply.github.com
+
+[core]
+	editor = vim
+	autocrlf = input
+	excludesfile = ~/.gitignore
+
+[init]
+	defaultBranch = main
+
+[push]
+	autoSetupRemote = true
+
+[pull]
+	rebase = false
+
+[credential]
+	helper = osxkeychain
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+
+[alias]
+	st = status
+	co = checkout
+	lg = log --oneline --graph --decorate -20
+
+# Put a different [user] here to override the identity on one machine.
+[include]
+	path = ~/.gitconfig.local
